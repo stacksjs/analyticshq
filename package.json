@@ -88,15 +88,10 @@
   "dependencies": {
     "@bughq/stacks": "^0.2.2",
     "@loghq/stacks": "^0.2.6",
-    "@stacksjs/buddy": "^0.75.652",
     "@stacksjs/components": "0.2.957",
-    "@stacksjs/hq": "^0.75.652",
-    "@stacksjs/logging": "^0.75.652",
     "@stacksjs/stx": "0.2.957",
-    "@stacksjs/ts-cloud": "^0.16.139",
     "@ts-analytics/tracking": "^0.1.17",
     "bun-plugin-stx": "0.2.957",
-    "bun-query-builder": "^0.3.2",
     "mmdb-lib": "^3.0.3",
     "stacks": "^0.75.652",
     "stripe": "23.0.1",
@@ -112,9 +107,5 @@
       }
     },
     "commit-msg": "bun x gitlint --edit .git/COMMIT_EDITMSG"
-  },
-  "overrides": {
-    "@stacksjs/stx": "0.2.957",
-    "bun-plugin-stx": "0.2.957"
   }
 }
