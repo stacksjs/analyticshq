@@ -783,6 +783,11 @@ export const tsCloud: TsCloudConfig = {
         // tables a later framework release may introduce: every statement is
         // IF NOT EXISTS, so it is safe on each deploy.
         'bun node_modules/@stacksjs/buddy/dist/cli.js queue:table',
+        // Then prove it: fail unless every migration in this release is applied
+        // and in effect. preStart runs before ts-cloud switches the release
+        // live, so a failure here keeps the previous release serving.
+        // scripts/check-migrations.ts says what counts as a failure.
+        'bun scripts/check-migrations.ts',
       ],
       // The worker that runs what the app dispatches. In production the
       // framework queues every job to the database, and a job with nothing
