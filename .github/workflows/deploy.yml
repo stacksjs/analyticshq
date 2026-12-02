@@ -193,6 +193,23 @@ jobs:
           PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
           COPYFILE_DISABLE: '1'
 
+      # Fails the run unless production has every migration in this release
+      # applied and in effect, and says in the log what it holds. preStart
+      # runs the same check before the release goes live, but preStart output
+      # never reaches this log, so this copy is the one that reports. A
+      # failure here means the release is already serving.
+      # scripts/check-migrations.ts says what counts as a failure. The box is
+      # the one analyticshq.org resolves to, so no host secret is needed.
+      - name: Check the production schema
+        if: needs.determine-environment.outputs.environment == 'production'
+        run: |
+          set -euo pipefail
+          IP="$(dig +short A analyticshq.org | tail -n 1)"
+          test -n "$IP" || { echo "::error::analyticshq.org did not resolve"; exit 1; }
+          D=/var/www/analyticshq-main
+          ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "root@${IP}" \
+            "cd $D/current && set -a && . $D/shared/.env && if [ -r $D/shared/.env.keys ]; then . $D/shared/.env.keys; fi && set +a && bun scripts/check-migrations.ts"
+
       - name: Smoke test production
         if: needs.determine-environment.outputs.environment == 'production'
         run: bun run deployment:smoke
