@@ -16,6 +16,7 @@ useSeoMeta({
 
 <script client>
 import { connectReturn } from '../data/connect-return'
+import { createHoneypot } from '../data/honeypot'
 
 // Read for `next`, which is honoured only when it is this site's connect
 // approve page; `connectReturn` explains why nothing else is followed.
@@ -27,6 +28,8 @@ const route = useRoute()
 // inputs read from the submit event; error/loading are signals.
 const error: StxSignal<string> = state('')
 const loading: StxSignal<boolean> = state(false)
+// Trap + time-on-form, read by the route's `honeypot:strict` middleware.
+const honeypot = createHoneypot()
 
 async function handleSubmit(e: SubmitEvent): Promise<void> {
   e.preventDefault()
@@ -47,7 +50,7 @@ async function handleSubmit(e: SubmitEvent): Promise<void> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ name: field('name'), email, password }),
+      body: JSON.stringify({ name: field('name'), email, password, ...honeypot.fields() }),
     })
     const data: AuthResponse = await res.json().catch(() => ({}))
     if (!res.ok) {
@@ -99,6 +102,13 @@ async function handleSubmit(e: SubmitEvent): Promise<void> {
   </div>
 
   <form @submit="handleSubmit" class="flex flex-col gap-4">
+    <!-- Off-screen trap. People never see or reach it, so anything typed in it
+         came from a bot that fills every input. Not display:none, which many
+         bots skip. -->
+    <div class="absolute overflow-hidden h-px w-px -left-[9999px]" aria-hidden="true">
+      <label for="register-website">Leave this empty</label>
+      <input id="register-website" name="website" type="text" tabindex="-1" autocomplete="off" @input="honeypot.set($event.target.value)">
+    </div>
     @if (error())
       <div id="form-error" role="alert" class="py-2 err notice-box">{{ error() }}</div>
     @endif

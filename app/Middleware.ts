@@ -30,6 +30,9 @@ export default {
   'verified': 'EnsureEmailIsVerified',
   'csrf': 'Csrf',
   'compress': 'Compress',
+  // Hidden-field trap and time-on-form checks for public forms (the
+  // framework's Honeypot middleware, from @stacksjs/defaults). On POST /register.
+  'honeypot': 'Honeypot',
   // Add more middleware aliases here
   // Note: Use ! prefix for negation (e.g., '!auth', '!env:development')
 } satisfies Middleware

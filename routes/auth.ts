@@ -11,7 +11,11 @@ import { route } from '@stacksjs/router'
  * defaults, so these win on the duplicate method+path.
  */
 route.post('/login', 'Actions/Auth/LoginAction').skipCsrf().rateLimit(5, 'minute')
-route.post('/register', 'Actions/Auth/RegisterAction').skipCsrf().rateLimit(3, 'minute')
+// `honeypot:strict`: the page sends the trap and timing fields (register.stx),
+// so a request without them was posted straight at the endpoint. On a Stacks
+// release without strict mode the parameter is ignored and the trap and timing
+// checks still run.
+route.post('/register', 'Actions/Auth/RegisterAction').middleware('honeypot:strict').skipCsrf().rateLimit(3, 'minute')
 route.post('/logout', 'Actions/Auth/LogoutAction').skipCsrf()
 
 // Second step of a 2FA login: the login page posts the challenge token + TOTP
