@@ -10,7 +10,7 @@ const config: BunPressOptions = {
     { text: 'Tracking', link: '/tracking/install' },
     { text: 'Reports', link: '/reports/dashboard' },
     { text: 'Dashboard', link: 'https://analyticshq.org/dashboard' },
-    { text: 'GitHub', link: 'https://github.com/stacksjs/analyticshq' },
+    { text: 'GitHub', link: 'https://github.com/hqorgs/analyticshq' },
   ],
 
   markdown: {
@@ -86,7 +86,7 @@ const config: BunPressOptions = {
       copyright: 'Copyright 2026-present AnalyticsHQ',
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/stacksjs/analyticshq' },
+      { icon: 'github', link: 'https://github.com/hqorgs/analyticshq' },
     ],
   },
 

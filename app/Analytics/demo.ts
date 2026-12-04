@@ -165,7 +165,7 @@ const SOURCES: Record<string, Source> = {
   reddit: { referrer: 'https://www.reddit.com/r/webdev/', bounce: 0.58, entries: [[BLOG[0], 45], [BLOG[1], 40], ['/', 15]] },
   twitter: { referrer: 'https://t.co/', bounce: 0.6, entries: [[BLOG[2], 40], ['/', 35], ['/changelog', 25]] },
   linkedin: { referrer: 'https://www.linkedin.com/', bounce: 0.55, entries: [[BLOG[2], 50], ['/', 50]] },
-  github: { referrer: 'https://github.com/stacksjs/analyticshq', bounce: 0.34, entries: [['/docs/self-hosting', 50], ['/docs', 30], ['/', 20]] },
+  github: { referrer: 'https://github.com/hqorgs/analyticshq', bounce: 0.34, entries: [['/docs/self-hosting', 50], ['/docs', 30], ['/', 20]] },
   devto: { referrer: 'https://dev.to/', bounce: 0.52, entries: [[BLOG[1], 70], ['/', 30]] },
   newsletter: { bounce: 0.3, entries: [['/changelog', 55], [BLOG[2], 45]] },
   paid: { referrer: 'https://www.google.com/', bounce: 0.44, entries: [['/', 55], ['/pricing', 45]] },
@@ -436,7 +436,7 @@ export function buildDemoDay(now: Date, ago: number): DemoDay {
           event('File Download', path, later, { url: `https://${DEMO_HOSTNAME}/downloads/${rng() < 0.6 ? 'docker-compose.yml' : 'analyticshq-cli-2.4.0.pkg'}` })
         if ((path.startsWith('/docs') || path.startsWith('/blog/')) && rng() < 0.09) {
           event('Outbound Link', path, later, { url: pick(rng, [
-            ['https://github.com/stacksjs/analyticshq', 50],
+            ['https://github.com/hqorgs/analyticshq', 50],
             ['https://www.postgresql.org/docs/', 20],
             ['https://web.dev/articles/vitals', 15],
             ['https://news.ycombinator.com/', 15],

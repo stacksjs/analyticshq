@@ -14,7 +14,7 @@ description: Run AnalyticsHQ with Bun, Stacks, PostgreSQL, and optional local ge
 ## Local setup
 
 ```bash
-git clone https://github.com/stacksjs/analyticshq.git
+git clone https://github.com/hqorgs/analyticshq.git
 cd analyticshq
 bun install
 cp .env.example .env

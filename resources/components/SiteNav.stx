@@ -77,7 +77,7 @@ function toggleTheme(): void {
       <StxLink to="/docs" activeClass="nav-current">Docs</StxLink>
       {{-- External host: the router declines it at shouldIntercept anyway, so
           data-no-router would be noise. --}}
-      <a href="https://github.com/stacksjs/analyticshq">GitHub</a>
+      <a href="https://github.com/hqorgs/analyticshq">GitHub</a>
     </div>
 
     <button type="button" class="theme-toggle" @click="toggleTheme" aria-label="Toggle light or dark theme" title="Toggle theme">
@@ -121,7 +121,7 @@ function toggleTheme(): void {
         <StxLink to="/pricing" activeClass="nav-current">Pricing</StxLink>
         <StxLink to="/compare" activeClass="nav-current">Compare</StxLink>
         <StxLink to="/docs" activeClass="nav-current">Docs</StxLink>
-        <a href="https://github.com/stacksjs/analyticshq">GitHub</a>
+        <a href="https://github.com/hqorgs/analyticshq">GitHub</a>
         @auth
           <StxLink to="/account">Account</StxLink>
           <StxLink to="/dashboard" class="btn primary sm">Dashboard</StxLink>
